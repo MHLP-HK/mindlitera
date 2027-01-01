@@ -7,7 +7,7 @@ function newsHtml(){
     + '<nav class="menu-list dir-list" aria-label="公告廣場目錄">'
     + menuRow({icon:"📣",name:"最新消息與活動",desc:"睇公布同報名留意事項。",color:"#8A5BA6",screen:1})
     + menuRow({icon:"📖",name:"故事圖",sub:"芽芽睇公布欄",desc:"芽芽企喺公布欄前面。",color:"#8A5BA6",screen:2})
-    + "</nav>";
+    + '<a class="menu-row" href="https://www.instagram.com/mentalhealthliteracyprogram" target="_blank" rel="noopener" style="text-decoration:none"><span class="menu-ico">📷</span><span class="grow"><span class="menu-name">Instagram</span><span class="menu-desc">@mentalhealthliteracyprogram</span></span><span>→</span></a></nav>';
   const announce = zoneBackLink("公告廣場目錄") + screenHead("公告廣場","📣 最新消息與活動")
     + '<section class="card">' + paras("暫時未有新活動。有講座會喺度公布，寫明日期、時間同地點。") + "</section>"
     + '<section class="card mt4"><h3 class="card-title">報名前留意</h3>'
