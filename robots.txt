@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mhlp-hk.github.io/mindlitera/sitemap.xml
