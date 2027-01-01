@@ -671,3 +671,4 @@ html,body{overflow-x:hidden;max-width:100%}
 .hotline{padding:10px 14px!important}.hotline .num{font-size:20px;font-weight:900;white-space:nowrap}
 .station-name{white-space:normal!important;overflow-wrap:anywhere;font-size:16px;line-height:1.35}
 .station-cell{overflow:hidden}
+.station-name{display:block!important;white-space:normal!important;word-break:break-all!important;overflow-wrap:anywhere!important;max-width:100%}
