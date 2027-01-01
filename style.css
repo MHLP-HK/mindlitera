@@ -667,3 +667,5 @@ html,body{overflow-x:hidden;max-width:100%}
 .menu-row .menu-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
 .menu-row .menu-desc{overflow-wrap:anywhere}
 .help-fab{right:12px!important;max-width:calc(100vw - 24px)}
+
+.hotline{padding:10px 14px!important}.hotline .num{font-size:20px;font-weight:900;white-space:nowrap}

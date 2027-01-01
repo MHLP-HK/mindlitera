@@ -131,9 +131,9 @@ function helpHtml(){
     +paras("唔使等到好嚴重先搵人。大部分熱線免費，內容一般保密；有即時危險，工作人員可能要聯絡緊急服務保護你。","mt2")
     +'<a href="tel:999" class="call999"><span class="t">緊急情況：999</span>'
     +'<span class="small" style="display:block;margin-top:4px">如果你或者朋友有即時傷害自己嘅危險，即刻打 999 或者去急症室，唔好等。</span></a>');
-  for(let i=0;i<HOTLINES.length;i+=3){
-    screens.push(screenHead("求助方法 · 支援熱線","📞 支援熱線 "+(Math.floor(i/3)+1)+" / "+Math.ceil(HOTLINES.length/3))
-      +'<ul class="stack" style="gap:10px">'+HOTLINES.slice(i,i+3).map(h=>'<li><a class="card hotline" href="'+(h.href||("tel:"+h.number.replace(/\s/g,"")))+'">'
+  for(let i=0;i<HOTLINES.length;i+=4){
+    screens.push(screenHead("求助方法 · 支援熱線","📞 支援熱線 "+(Math.floor(i/4)+1)+" / "+Math.ceil(HOTLINES.length/4))
+      +'<ul class="stack" style="gap:10px">'+HOTLINES.slice(i,i+4).map(h=>'<li><a class="card hotline" href="'+(h.href||("tel:"+h.number.replace(/\s/g,"")))+'">'
         +'<span class="grow"><span style="display:block;font-weight:700">'+esc(h.name)+'</span><span class="small dim" style="display:block">'+sents(h.note)+"</span></span>"
         +'<span class="num">'+esc(h.number)+"</span></a></li>").join("")+"</ul>");
   }
