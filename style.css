@@ -672,3 +672,6 @@ html,body{overflow-x:hidden;max-width:100%}
 .station-name{white-space:normal!important;overflow-wrap:anywhere;font-size:16px;line-height:1.35}
 .station-cell{overflow:hidden}
 .station-name{display:block!important;white-space:normal!important;word-break:break-all!important;overflow-wrap:anywhere!important;max-width:100%}
+
+article.story img{width:100%!important;max-width:100%!important;height:auto!important;max-height:62dvh;object-fit:contain}
+article.story p{font-size:18px;line-height:1.7}

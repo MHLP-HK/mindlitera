@@ -414,7 +414,7 @@ function storyHtml(){
   screens.push(zoneBackLink("靜觀花園目錄") + screenHead("靜觀花園 · 芽芽花園","📖 芽芽故事")
     +paras("請按自己的步伐閱讀。每頁展示一幅圖，按下圖片可放大查看。","mt2")
     +'<img class="lesson-img" src="assets/asset-019.webp" alt="芽芽同感受朋友們喺心形花園一齊靜靜坐">'
-    +'<div class="menu-list mt4">'+menuRow({icon:"🌸",name:"人物介紹",desc:"認識芽芽與它的朋友。",img:"assets/asset-005.webp",tab:"characters"})+"</div>");
+    +'<div class="menu-list mt4">'+menuRow({icon:"📖",name:"開始睇故事",desc:"共 "+STORIES.length+" 個故事，逐頁睇。",color:"#B84A7A",screen:1})+menuRow({icon:"🌸",name:"人物介紹",desc:"認識芽芽與它的朋友。",img:"assets/asset-005.webp",tab:"characters"})+"</div>");
   STORIES.forEach(function(s,i){
     screens.push(screenHead("芽芽故事 · "+(i+1)+" / "+STORIES.length,"📖 "+esc(s.title))
       +'<article class="story"><button type="button" aria-label="放大睇故事圖：'+esc(s.title)+'" data-action="enlarge" data-i="'+i+'" style="display:block;width:100%;padding:0">'
