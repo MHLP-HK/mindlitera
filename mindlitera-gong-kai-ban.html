@@ -138,6 +138,13 @@ summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
 .quiz-opt.right{border-color:var(--good);background:var(--good-bg);color:var(--ink-on-soft)}
 .quiz-opt.wrong{border-color:var(--coral);background:var(--warn-bg);color:var(--ink-on-soft)}
 textarea,input[type="text"]{width:100%;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:16px;padding:16px 20px;font:inherit;line-height:1.7}
+.ws-qs{display:grid;gap:24px;margin-top:20px}
+.ws-q label{display:flex;align-items:flex-start;gap:10px;font-weight:700;line-height:1.55}
+.ws-q .ws-no{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:"Noto Serif TC",serif;font-size:14px;font-weight:900;margin-top:2px}
+.ws-q textarea{margin-top:10px;min-height:84px;resize:vertical}
+.ws-saved{display:grid;gap:16px}
+.ws-saved .ws-a-q{font-weight:700;font-size:15px}
+.ws-saved .ws-a{margin-top:2px}
 input[type="range"]{width:100%;accent-color:var(--terracotta);min-height:36px}
 audio{width:100%;margin-top:16px}
 .chipbtn{border-radius:999px;padding:8px 20px;font-weight:700;border:1px solid var(--border);background:var(--bg);min-height:40px}
@@ -228,7 +235,8 @@ const LESSONS = [
       answer: 1,
       explain: "啱！命名唔會令情緒消失，但會令你睇清楚發生咩事、同自己需要啲乜，呢個就係覺察嘅力量。",
     },
-    worksheetPrompt: "寫低今日一件令你有感受嘅事：發生咩事？我嘅感受係咩名？幾多分？佢想話我知啲乜？",
+    worksheetTitle: "今日感受記錄",
+    worksheetQuestions: ["發生咩事？", "我嘅感受係咩名？", "感受強度幾多分？", "佢想話我知啲乜？"],
   },
   {
     id: "l2-body-signals",
@@ -254,7 +262,7 @@ const LESSONS = [
       answer: 1,
       explain: "啱。心跳快係身體幫你集中精神嘅方式。識認佢，就唔使俾佢嚇親，仲可以用停頓練習幫身體降溫。",
     },
-    worksheetPrompt: "我嘅早期訊號係咩？（例如：拳頭握實、胃唔舒服、面紅）佢通常喺咩情況出現？出現嗰陣我可以點做？",
+    worksheetQuestions: ["我嘅早期訊號係咩？（例如：拳頭握實、胃唔舒服、面紅）", "佢通常喺咩情況出現？", "出現嗰陣我可以點做？"],
   },
   {
     id: "l3-pause-breath",
@@ -280,7 +288,7 @@ const LESSONS = [
       answer: 1,
       explain: "啱。停頓唔係唔處理，而係唔好喺情緒最高嗰陣處理。冷靜之後，你嘅回應會準確好多。",
     },
-    worksheetPrompt: "諗一次你衝口而出之後後悔嘅經驗：如果當時停一分鐘，你會點講？寫低你嘅停頓方法（呼吸／飲水／行開一陣……）。",
+    worksheetQuestions: ["諗一次你衝口而出之後後悔嘅經驗：如果當時停一分鐘，你會點講？", "你嘅停頓方法係咩？（呼吸／飲水／行開一陣……）"],
   },
   {
     id: "l4-thoughts-not-facts",
@@ -306,7 +314,7 @@ const LESSONS = [
       answer: 1,
       explain: "啱。一次表現唔等於成個人。更平衡嘅講法：「今次測驗我未掌握到啲內容，我可以睇下邊度出錯。」",
     },
-    worksheetPrompt: "寫低一個最近困擾你嘅想法。支持嘅證據係咩？反對嘅證據係咩？一句更平衡嘅講法可以點寫？",
+    worksheetQuestions: ["最近困擾你嘅想法係咩？", "支持嘅證據係咩？", "反對嘅證據係咩？", "一句更平衡嘅講法可以點寫？"],
   },
   {
     id: "l5-choose-response",
@@ -332,7 +340,7 @@ const LESSONS = [
       answer: 1,
       explain: "啱。停一停、諗清楚先行動，就係將主導權拎返自己手上。",
     },
-    worksheetPrompt: "寫低你嘅選擇清單（5 樣嘢）。再諗一個最近嘅情況：你當時點反應？下次你想點揀？",
+    worksheetQuestions: ["你嘅選擇清單（5 樣嘢）係咩？", "諗一個最近嘅情況：你當時點反應？", "下次你想點揀？"],
   },
   {
     id: "l6-communication",
@@ -358,7 +366,7 @@ const LESSONS = [
       answer: 1,
       explain: "啱。用「我覺得」講自己嘅感受，對方比較聽得入耳，溝通先有機會行落去。",
     },
-    worksheetPrompt: "用溝通四步寫一次：事實係咩？我的感受係咩？我需要咩？我嘅請求係咩？",
+    worksheetQuestions: ["事實係咩？", "我嘅感受係咩？", "我需要咩？", "我嘅請求係咩？"],
   },
   {
     id: "l7-repair",
@@ -384,7 +392,7 @@ const LESSONS = [
       answer: 1,
       explain: "啱。承認、明白感受、講下次點做，三樣齊先係真修復。",
     },
-    worksheetPrompt: "寫低一次你想修復嘅事：我想向邊個講咩？或者，我想點樣原諒自己？我嘅下一步係咩？",
+    worksheetQuestions: ["你想修復嘅事係咩？", "你想向邊個講咩？", "或者，你想點樣原諒自己？", "你嘅下一步係咩？"],
   },
   {
     id: "l8-help-map",
@@ -410,7 +418,7 @@ const LESSONS = [
       answer: 1,
       explain: "啱。涉及生命安全，保密要讓路俾保護。話俾大人知唔係出賣朋友，係救朋友。",
     },
-    worksheetPrompt: "我嘅求助地圖：邊三個人我可以搵？如果佢哋唔喺度，我可以打邊條熱線？我開口第一句會點講？",
+    worksheetQuestions: ["邊三個人我可以搵？", "如果佢哋唔喺度，我可以打邊條熱線？", "我開口第一句會點講？"],
   },
 ];
 
@@ -459,7 +467,8 @@ const MBIP_LESSONS = [
       answer: 1,
       explain: "對。自動導航是壓力下的慣性反應。身體警號（心跳快、肩頸緊）往往最早出現，覺察到它，便有機會停一停再回應。",
     },
-    worksheetPrompt: "自動導航覺察記錄：本週最具挑戰的親子事件是什麼？身體有什麼變化？情緒與強度（0–10）？當時的想法？我的反應？如果重來，我希望如何回應？",
+    worksheetTitle: "自動導航覺察記錄",
+    worksheetQuestions: ["本週最具挑戰的親子事件是什麼？", "身體有什麼變化？", "情緒與強度（0–10）是什麼？", "當時的想法是什麼？", "我的反應是什麼？", "如果重來，我希望如何回應？"],
   },
   {
     id: "mbip-2-anchor",
@@ -485,7 +494,8 @@ const MBIP_LESSONS = [
       answer: 1,
       explain: "對。先停下（S），用錨點呼吸穩定自己（T），觀察（O），才有意識地回應（P）。",
     },
-    worksheetPrompt: "我的情緒升高地圖：最容易失控的情境是什麼？我的升高訊號是什麼？我的最佳錨點是什麼？本週使用錨定的事件與效果如何？",
+    worksheetTitle: "我的情緒升高地圖",
+    worksheetQuestions: ["最容易失控的情境是什麼？", "我的升高訊號是什麼？", "我的最佳錨點是什麼？", "本週使用錨定的事件與效果如何？"],
   },
   {
     id: "mbip-3-thoughts-abc",
@@ -511,7 +521,8 @@ const MBIP_LESSONS = [
       answer: 1,
       explain: "對。前因是觸發情境，例如玩得投入時被要求立即停止。看見前因，便可以提前預告、給予過渡，減少衝突。",
     },
-    worksheetPrompt: "事件—想法—情緒／ABC 分析：事件是什麼？我的想法是事實還是推測？我的情緒與身體反應？替代想法可以是什麼？ABC（前因／行為／後果）？孩子可能想得到什麼？",
+    worksheetTitle: "事件—想法—情緒／ABC 分析",
+    worksheetQuestions: ["事件是什麼？", "我的想法是事實還是推測？", "我的情緒與身體反應是什麼？", "替代想法可以是什麼？", "ABC（前因／行為／後果）是什麼？", "孩子可能想得到什麼？"],
   },
   {
     id: "mbip-4-breathing-space",
@@ -537,7 +548,8 @@ const MBIP_LESSONS = [
       answer: 2,
       explain: "對。清楚指令一次一件事、具體說明動作＋地點＋時間、語氣平穩，說「要做什麼」而不是「不要做什麼」。",
     },
-    worksheetPrompt: "呼吸空間＋清楚指令：事件是什麼？覺察到的想法／情緒／身體？聚焦呼吸、擴展覺察後，我決定如何回應？我的清楚指令（動作＋地點＋時間）是什麼？",
+    worksheetTitle: "呼吸空間＋清楚指令",
+    worksheetQuestions: ["事件是什麼？", "覺察到的想法是什麼？", "覺察到的情緒是什麼？", "覺察到的身體感覺是什麼？", "聚焦呼吸、擴展覺察後，我決定如何回應？", "我的清楚指令（動作＋地點＋時間）是什麼？"],
   },
   {
     id: "mbip-5-mindful-communication",
@@ -563,7 +575,8 @@ const MBIP_LESSONS = [
       answer: 1,
       explain: "對。先反映感受、表達理解，孩子感到被聽見，之後才談得上處理問題。",
     },
-    worksheetPrompt: "靜觀傾聽記錄：孩子說了什麼？我的回應是什麼？我有沒有做到不打斷、不批評、不急著解決、眼神接觸？孩子的反應如何？",
+    worksheetTitle: "靜觀傾聽記錄",
+    worksheetQuestions: ["孩子說了什麼？", "我的回應是什麼？", "我有沒有做到不打斷？", "我有沒有做到不批評？", "我有沒有做到不急著解決？", "我有沒有做到眼神接觸？", "孩子的反應如何？"],
   },
   {
     id: "mbip-6-positive-attention",
@@ -589,7 +602,8 @@ const MBIP_LESSONS = [
       answer: 1,
       explain: "對。具體稱讚描述孩子做對的行為，孩子便知道哪個行為值得重複；事前交易則是賄賂，會削弱動機。",
     },
-    worksheetPrompt: "稱讚升級＋家庭增強計劃：把「你很乖／你真棒／你很努力」升級為具體稱讚。增強計劃：目標行為？集點方式？達成後獎勵？家長稱讚句？",
+    worksheetTitle: "稱讚升級＋家庭增強計劃",
+    worksheetQuestions: ["把「你很乖」升級為具體稱讚，怎樣說？", "把「你真棒」升級為具體稱讚，怎樣說？", "把「你很努力」升級為具體稱讚，怎樣說？", "增強計劃的目標行為是什麼？", "集點方式是什麼？", "達成後獎勵是什麼？", "家長稱讚句是什麼？"],
   },
   {
     id: "mbip-7-boundaries",
@@ -615,7 +629,8 @@ const MBIP_LESSONS = [
       answer: 1,
       explain: "對。後果要簡短、一致、冷靜、合理，並與行為相關；先穩定自己，界線才站得穩。",
     },
-    worksheetPrompt: "我的界線計劃：我選擇的情境？先接地用的錨點／步行位置？反映孩子狀態的說話？指出行為的說話？說明後果的說話？有沒有做到簡短、一致、冷靜、合理？",
+    worksheetTitle: "我的界線計劃",
+    worksheetQuestions: ["我選擇的情境是什麼？", "先接地用的錨點／步行位置是什麼？", "反映孩子狀態的說話是什麼？", "指出行為的說話是什麼？", "說明後果的說話是什麼？", "我有沒有做到簡短？", "我有沒有做到一致？", "我有沒有做到冷靜？", "我有沒有做到合理？"],
   },
   {
     id: "mbip-8-integration",
@@ -641,7 +656,8 @@ const MBIP_LESSONS = [
       answer: 1,
       explain: "對。慈心讓你在做得不好時仍能回到練習。彈性不是硬撐不跌，而是跌低後起身再行。",
     },
-    worksheetPrompt: "未來親職計劃：我最想維持的技巧？我最擔心的情境？我的應對策略（穩定自己／教導孩子／界線）？我的自我照顧計劃？給三個月後自己的一句話？",
+    worksheetTitle: "未來親職計劃",
+    worksheetQuestions: ["我最想維持的技巧是什麼？", "我最擔心的情境是什麼？", "穩定自己的應對策略是什麼？", "教導孩子的應對策略是什麼？", "界線的應對策略是什麼？", "我的自我照顧計劃是什麼？", "給三個月後自己的一句話是什麼？"],
   },
 ];
 
@@ -837,6 +853,14 @@ function sents(text, suffix){
 }
 function fmtTime(d){
   return d.toLocaleString("zh-HK",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"});
+}
+function worksheetSavedHtml(w){
+  if(w.answers && w.answers.length){
+    return '<div class="ws-saved mt2">'+w.answers.map(function(x){
+      return '<div><p class="ws-a-q">'+esc(x.q)+'</p><div class="ws-a">'+paras(x.a)+"</div></div>";
+    }).join("")+"</div>";
+  }
+  return paras(w.body,"mt2");
 }
 function disclaimerHtml(){
   return '<section class="disclaimer" aria-label="免責聲明">'
@@ -1058,12 +1082,18 @@ function lessonHtml(lesson){
       }).join("")+"</div>"
     +(picked!==undefined&&picked!==null?'<div role="status">'+paras(lesson.quiz.explain,"mt4")+"</div>":"")
     +"</section>"
-    +'<section class="card mt6" aria-label="工作紙"><h3 class="card-title">📝 工作紙</h3>'+paras(lesson.worksheetPrompt,"mt2")
-    +'<textarea id="worksheet-body" aria-label="工作紙內容" rows="6" placeholder="慢慢寫，冇啱錯。寫俾自己睇㗎咋。" data-input="worksheet" data-id="'+lesson.id+'" style="margin-top:16px">'+esc(state.worksheetDraft[lesson.id]||"")+"</textarea>"
-    +(state.worksheetError?'<p role="alert" class="small mt2" style="font-weight:700;color:var(--coral)">'+esc(state.worksheetError)+"</p>":"")
-    +'<button type="button" class="btn btn-primary mt4" data-action="save-worksheet" data-id="'+lesson.id+'">記低工作紙（今次瀏覽）</button>'
-    +(saved.length?'<ul class="stack mt5">'+saved.map(w=>'<li style="background:var(--bg);border-radius:16px;padding:16px 20px">'+paras(w.body)
-      +'<p class="tiny dim mt2">'+fmtTime(w.at)+"</p></li>").join("")+"</ul>":"")
+    +'<section class="card mt6" aria-label="工作紙"><h3 class="card-title">📝 工作紙'+(lesson.worksheetTitle?"："+esc(lesson.worksheetTitle):"")+"</h3>"
+    +'<p class="small dim mt2">'+sents("一條問題，寫一欄。唔使全部寫晒，慢慢寫，冇啱錯。")+"</p>"
+    +'<div class="ws-qs">'+lesson.worksheetQuestions.map(function(q,i){
+        const draft = state.worksheetDraft[lesson.id] || [];
+        const fid = "ws-"+lesson.id+"-"+i;
+        return '<div class="ws-q"><label for="'+fid+'"><span class="ws-no" aria-hidden="true">'+(i+1)+"</span><span>"+esc(q)+"</span></label>"
+          +'<textarea id="'+fid+'" rows="3" placeholder="喺呢度寫……" data-input="worksheet" data-id="'+lesson.id+'" data-i="'+i+'">'+esc(draft[i]||"")+"</textarea></div>";
+      }).join("")+"</div>"
+    +(state.worksheetError?'<p role="alert" class="small mt4" style="font-weight:700;color:var(--coral)">'+esc(state.worksheetError)+"</p>":"")
+    +'<button type="button" class="btn btn-primary mt6" data-action="save-worksheet" data-id="'+lesson.id+'">記低工作紙（今次瀏覽）</button>'
+    +(saved.length?'<ul class="stack mt5">'+saved.map(w=>'<li style="background:var(--bg);border-radius:16px;padding:16px 20px">'+worksheetSavedHtml(w)
+      +'<p class="tiny dim mt4">'+fmtTime(w.at)+"</p></li>").join("")+"</ul>":"")
     +"</section>"
     +'<div class="mt6" style="display:grid;gap:16px">'
     +'<button type="button" class="btn '+(done?"btn-plain":"btn-primary")+'" data-action="toggle-done" data-id="'+lesson.id+'">'+(done?"✓ 已完成（撳嚟取消）":"完成呢一課 ✓")+"</button>"
@@ -1205,8 +1235,8 @@ function toolsHtml(){
     +(state.worksheets.length
       ? '<ul class="stack mt5">'+state.worksheets.map((w,i)=>{
           const lesson = ALL_LESSONS.find(l=>l.id===w.lessonId);
-          return '<li class="card"><p class="tiny dim" style="font-weight:700">'+esc(lesson?lesson.title:"工作紙")+" · "+fmtTime(w.at)+"</p>"
-            +'<p class="small dim mt2">'+sents(w.prompt)+"</p>"+paras(w.body,"mt2")
+          return '<li class="card"><p class="tiny dim" style="font-weight:700">'+esc(lesson?lesson.title:"工作紙")+(w.title?" · "+esc(w.title):"")+" · "+fmtTime(w.at)+"</p>"
+            +worksheetSavedHtml(w)
             +'<div class="flexwrap mt4">'
             +(lesson?'<button type="button" class="chipbtn small" data-action="lesson" data-id="'+lesson.id+'">去嗰一課</button>':"")
             +'<button type="button" class="chipbtn small" data-action="copy-worksheet" data-i="'+i+'">複製文字</button>'
@@ -1469,10 +1499,15 @@ document.addEventListener("click", function(e){
   else if(a==="save-worksheet"){
     const id = el.getAttribute("data-id");
     const lesson = ALL_LESSONS.find(l=>l.id===id);
-    const body = (state.worksheetDraft[id]||"").trim();
-    if(!body){ state.worksheetError = "寫少少先記低到㗎。"; render(false); return; }
-    state.worksheets.unshift({lessonId:id, prompt:lesson.worksheetPrompt, body:body, at:new Date()});
-    state.worksheetDraft[id] = ""; state.worksheetError = "";
+    const draft = state.worksheetDraft[id] || [];
+    const answers = lesson.worksheetQuestions
+      .map(function(q,i){ return {q:q, a:(draft[i]||"").trim()}; })
+      .filter(function(x){ return x.a; });
+    if(!answers.length){ state.worksheetError = "寫少少先記低到㗎。"; render(false); return; }
+    const body = (lesson.worksheetTitle?lesson.worksheetTitle+"\n\n":"")
+      + answers.map(function(x){ return x.q+"\n"+x.a; }).join("\n\n");
+    state.worksheets.unshift({lessonId:id, title:lesson.worksheetTitle||"", answers:answers, body:body, at:new Date()});
+    state.worksheetDraft[id] = []; state.worksheetError = "";
     state.notice = "工作紙記低咗，喺工具箱隨時睇返（只留喺今次瀏覽）。";
     render(false);
   }
@@ -1512,7 +1547,11 @@ document.addEventListener("input", function(e){
     if(v) v.textContent = state.intensity;
   }
   else if(kind==="note"){ state.note = el.value; }
-  else if(kind==="worksheet"){ state.worksheetDraft[el.getAttribute("data-id")] = el.value; }
+  else if(kind==="worksheet"){
+    const wid = el.getAttribute("data-id");
+    if(!Array.isArray(state.worksheetDraft[wid])) state.worksheetDraft[wid] = [];
+    state.worksheetDraft[wid][Number(el.getAttribute("data-i"))] = el.value;
+  }
   else if(kind==="feedback"){ state.feedbackBody = el.value; }
 });
 document.addEventListener("change", function(e){
