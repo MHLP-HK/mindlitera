@@ -1388,15 +1388,14 @@ function homeHtml(){
 function literacyHtml(){
   return '<div class="page">'+backBtn("返回首頁","city")
     +'<h2 class="page-title mt5">🌊 海灣燈塔</h2>'
-    +paras("呢度係精神健康素養園區。以下按文獻定義，講清楚佢包括啲乜。無論你係學生、家長定社區成員，都可以由呢度開始。","mt4")
-    +'<blockquote class="card mt5" style="font-size:16px;line-height:1.75"><p lang="en">Mental health literacy is now widely acknowledged to encompass knowledge of mental health, mental illnesses, and their management; mental illness-related attitudes/stigma; and help-seeking efficacy (Kutcher et al., 2016; Mahmoodi et al., 2022).</p><p class="mt3">即係話，精神健康素養包括四部分：精神健康知識、精神疾病知識及其處理／管理、與精神疾病相關嘅態度／污名，同求助效能。</p></blockquote>'
     +filmHtml("literacy", "#5B6ABF", "#E3E7F7")
     +gameEntryHtml("literacygame")
     +'<h3 class="section-title">精神健康素養四部分</h3>'
-    +paras("以下四部分，按上面定義整理。呢度係一般資訊，唔係用嚟判斷自己或者其他人嘅精神健康狀況，亦唔代替專業評估。","mt4 dim")
+    +paras("以下逐一介紹四部分。呢度係一般資訊，唔係用嚟判斷自己或者其他人嘅精神健康狀況，亦唔代替專業評估。","mt4 dim")
     +'<ol class="stack mt5">'+PILLARS.map((p,i)=>'<li class="card"><p class="tiny dim" style="font-weight:900;letter-spacing:.05em">第 '+(i+1)+' 部分</p>'
       +'<h4 class="mt2" style="font-size:21px;font-weight:900">'+p.icon+" "+esc(p.title)+"</h4>"+paras(p.text,"mt3")
       +"</li>").join("")+"</ol>"
+    +'<p class="tiny dim mt3">出處：Kutcher et al. (2016)；Mahmoodi et al. (2022)</p>'
     +'<h3 class="section-title">適合邊個</h3>'
     +'<ul class="stack mt5">'+WHO_FOR.map(w=>'<li class="card"><h4 style="font-size:21px;font-weight:900">'+w.icon+" "+esc(w.title)+"</h4>"+paras(w.text,"mt3")+"</li>").join("")+"</ul>"
     +disclaimerHtml()+"</div>";
