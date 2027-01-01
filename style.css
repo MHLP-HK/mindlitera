@@ -658,3 +658,12 @@ textarea,input[type="text"],input[type="range"]{max-width:100%}
   .dir-list .menu-row>img{max-width:52px}
   .dir-list .menu-row .menu-ico{width:42px;height:42px}
 }
+
+/* final fix: no overflow, one-line menu titles */
+html,body{overflow-x:hidden;max-width:100%}
+.menu-list{grid-template-columns:minmax(0,1fr)}
+.menu-row{min-width:0;max-width:100%}
+.menu-row>*{min-width:0}
+.menu-row .menu-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.menu-row .menu-desc{overflow-wrap:anywhere}
+.help-fab{right:12px!important;max-width:calc(100vw - 24px)}
