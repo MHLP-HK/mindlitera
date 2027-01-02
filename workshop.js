@@ -24,12 +24,9 @@ const MOOD_QUESTIONS = [
    做完返工具工坊目錄。故事圖同星光練習都係一張卡。 ===== */
 const TOOLS = [
   { icon:"📔", name:"情緒日記", short:"一步步記低感受、強度同需要。", desc:"揀情緒、強度、身體感覺同需要，一步步記低。", tab:"diary" },
-  { icon:"🌉", name:"停頓橋呼吸", short:"吸 4 秒、停 1 秒、呼 6 秒。", desc:"跟住呼吸圓圈：吸 4 秒、停 1 秒、呼 6 秒。", tab:"breath" },
   { icon:"✊", name:"身體放鬆", short:"逐步用力再放鬆，有計時引導。", desc:"握拳、聳肩、皺面……逐步用力再放鬆，有計時引導。", tab:"relaxbody" },
   { icon:"🖐️", name:"五感接地", short:"5-4-3-2-1，返嚟當下。", desc:"5-4-3-2-1：逐樣搵、逐樣撳，返嚟當下。", tab:"ground" },
   { icon:"💭", name:"想法檢查", short:"想法唔係事實，去第四站練習。", desc:"想法唔係事實：去心靈草原第四站練習分清楚。", lesson:"l4-thoughts-not-facts" },
-  { icon:"🎧", name:"靜觀錄音", short:"撳嚟即刻聽，唔舒服可以停。", desc:"身體掃描、定錨、三步呼吸空間，撳嚟即刻聽。", tab:"recordings" },
-  { icon:"🆘", name:"求助方法", short:"熱線一撳撥打，仲有開口句。", desc:"支援熱線一撳撥打，仲有開口句範例。", tab:"help" },
   { icon:"🪞", name:"心情自我檢視", short:"五條問題，冇分數，唔係量表。", desc:"五條問題，冇分數，唔係量表。", tab:"mood" },
   { icon:"✏️", name:"我的個人筆記", short:"睇返記低嘅筆記同工作紙。", desc:"睇返你記低嘅筆記同工作紙。", tab:"tools" },
 ];

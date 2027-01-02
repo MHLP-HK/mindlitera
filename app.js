@@ -834,7 +834,11 @@ function moodScreenHtml(){
     ["煩躁","建議前往停頓橋，進行停頓練習","game:pausebridge"],
     ["一般","建議前往靜觀花園，睇故事圖並稍作休息","mindfulness"],
     ["心情不錯","建議前往心靈草原，學習其中一站","lessons"],
-    ["暫時不想選擇","建議進行收集修復星光練習","game:stars"],
+    ["傷心","建議睇芽芽故事，慢慢嚟","story"],
+    ["嬲","建議前往停頓橋，停一停先","game:pausebridge"],
+    ["擔心","建議前往靜觀花園，呼吸練習","mindfulness"],
+    ["壓力大","建議前往工具工坊，揀一張工具卡","selfhelp"],
+    ["唔知","建議進行收集修復星光練習","game:stars"],
   ];
   const picked = moods.find(function(m){ return m[0]===state.todayMood; });
   return '<main class="mood-screen" style="zoom:'+state.fontScale+'">'
@@ -899,14 +903,7 @@ function homeHtml(){
   ];
   const menu = '<div class="home-map-wrap">'+parkMapHtml()
     +'<button type="button" class="help-corner" data-action="tab" data-tab="help" aria-label="求助，睇支援熱線">🆘 求助</button></div>'
-    +'<nav class="home-zones" aria-label="五個園區">'
-    +zones.map(function(z){
-      return '<button type="button" class="zone-row" style="border-color:'+z.color+'" data-action="tab" data-tab="'+z.tab+'" aria-label="'+z.name+'：'+z.desc+'，進入園區">'
-        +'<span class="z-ico" aria-hidden="true">'+z.icon+'</span>'
-        +'<span class="z-name" style="color:'+z.color+'">'+z.name+'</span>'
-        +'<span class="z-desc">'+z.desc+'</span>'
-        +'<span class="arrow" style="color:'+z.color+'" aria-hidden="true">→</span></button>';
-    }).join("")+"</nav>";
+    +'<nav class="home-zones" aria-label="五個園區">'+zones.map(function(z){return '<button type="button" class="zone-row" style="border-color:'+z.color+'" data-action="tab" data-tab="'+z.tab+'"><span class="z-ico">'+z.icon+'</span><span class="z-name" style="color:'+z.color+'">'+z.name+'</span><span class="z-desc">'+z.desc+'</span><span class="arrow" style="color:'+z.color+'">→</span></button>';}).join("")+"</nav>";
   const info = screenHead("首頁","ℹ️ 園區資訊")
     +'<div class="menu-list">'
     +menuRow({icon:"🌳",name:"關於我們",desc:"了解 MindLitera 的理念與設計。",tab:"about"})
@@ -1256,7 +1253,7 @@ function render(scrollTop){
   }
   app.innerHTML = '<main class="wrap '+(screens.length>1?"wrap-paged":"wrap-single")+'" style="zoom:'+state.fontScale+'">'+notice
     +'<div class="screen">'+screens[state.screen]+"</div></main>"
-    +pagerHtml(screens.length)+navHtml()+overlay
+    +((state.screen===0&&screens[0].includes('目錄'))?'':pagerHtml(screens.length))+navHtml()+overlay
     +((state.tab==="help"||(state.tab==="city"&&state.screen===0&&!lesson&&!state.gameView)) ? "" : '<button type="button" class="help-fab'+(screens.length>1?" paged":"")+'" data-action="tab" data-tab="help" aria-label="求助，睇支援熱線">🆘 求助</button>');
   if(scrollTop) window.scrollTo(0,0);
   initPauseGame(); initStarGame();
