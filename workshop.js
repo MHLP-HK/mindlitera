@@ -93,7 +93,7 @@ function selfhelpHtml(){
   const story = storyScreens("selfhelp", "#9C6B24", "#F3E8D2",
     zoneBackLink("工具工坊目錄")
     + '<p class="small dim" style="margin-bottom:6px">你毋須獨自承受。以下工具可按需要使用。</p>');
-  const perScreen = 4;
+  const perScreen = 99;
   const dirCount = Math.ceil((TOOLS.length + 2) / perScreen);
   const storyScreen = dirCount, gameScreen = storyScreen + story.length;
   const suits = ["♠","♥","♣","♦"];
@@ -116,7 +116,7 @@ function selfhelpHtml(){
     if(slice.length % 2 === 1) slice.push(toolCardBack());
     dirs.push(dirHead("🛠️ 工具工坊 · 目錄" + (i ? "（續）" : ""), "揀一張工具卡入去做，做完返嚟呢個目錄。")
       + '<nav class="tool-deck" aria-label="工具工坊目錄' + (i ? "（續）" : "") + '">' + slice.join("") + "</nav>"
-      + (i < dirCount-1 ? '<p class="tiny dim mt3 center">下一頁仲有工具卡 →</p>' : ""));
+      + (i < dirCount-1 ? '<p class="tiny dim mt3 center"></p>' : ""));
   }
   return dirs.concat(story).concat([
     zoneBackLink("工具工坊目錄") + gameSectionHtmlFor("stars","next")
